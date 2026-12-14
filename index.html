@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>汉字轨迹人工标记</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="ink-files.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div><p class="eyebrow">汉字书写项目</p><h1>汉字轨迹人工标记</h1></div>
+  <div class="actions">
+    <input id="files" type="file" accept=".json,.wptt" multiple hidden>
+    <button id="open" class="primary">导入 JSON / WPTT</button>
+    <button id="download" disabled>下载本页 JSON</button>
+    <button id="dataset" disabled>下载数据集 ZIP</button>
+  </div>
+</header>
+<section class="filebar" aria-label="文件与标记进度">
+  <select id="pages" aria-label="当前文件" disabled><option>尚未导入文件</option></select>
+  <span id="progress">0 个字组 · 0 笔已标记</span>
+  <span id="remaining"></span>
+</section>
+<main>
+  <section class="workspace" aria-label="笔迹画布">
+    <div class="tools">
+      <div class="actions">
+        <button id="fit" disabled>适合窗口</button>
+        <button id="minus" aria-label="缩小" disabled>−</button>
+        <output id="zoom">100%</output>
+        <button id="plus" aria-label="放大" disabled>＋</button>
+        <label><input type="checkbox" id="numbers"> 显示笔号</label>
+      </div>
+      <select id="lines" aria-label="定位参考行" hidden></select>
+    </div>
+    <div id="viewport">
+      <div id="empty"><strong>导入一份笔迹文件</strong><p>也可以把多份 JSON 或 WPTT 文件拖到这里</p><small>所有笔迹在本机处理</small></div>
+      <canvas id="ink" aria-label="点击选择最近一笔，拖动框选多笔" tabindex="-1" hidden></canvas>
+    </div>
+    <div class="hint">点击选笔 · 拖动框选 · Shift 保留选择 · 空格保存字组 · Ctrl+Z 撤销</div>
+  </section>
+  <aside aria-label="分字标记">
+    <div class="panel">
+      <div class="section-heading"><h2>当前选笔</h2><button id="clear" disabled>清除选择</button></div>
+      <form id="pick">
+        <input id="indices" type="text" aria-label="笔号或范围" placeholder="例如 1–3, 7, 9" disabled>
+        <button id="pick-button" disabled>选笔</button>
+      </form>
+      <p id="selection" class="selection" aria-live="polite">尚未选择笔画</p>
+      <label class="field" for="label">字组文字（可留空）</label>
+      <input id="label" type="text" placeholder="例如 永" autocomplete="off" disabled>
+      <div class="actions grouping">
+        <button id="create" class="primary" disabled>将选笔设为一组</button>
+        <button id="replace" disabled hidden>更新选中组</button>
+      </div>
+    </div>
+    <div class="panel groups">
+      <div class="section-heading"><h2>已标记字组</h2><div class="actions"><button id="undo" aria-keyshortcuts="Control+Z" disabled>撤销</button><button id="redo" disabled>重做</button></div></div>
+      <p id="reference-status" class="selection" aria-live="polite" hidden></p>
+      <form id="sentence-form">
+        <label class="field" for="sentence">整句标注</label>
+        <textarea id="sentence" rows="2" placeholder="粘贴与下方字组对应的句子"
+          aria-describedby="sentence-help sentence-count" disabled></textarea>
+        <p id="sentence-help" class="selection">按下方字组顺序填入并替换原文字。空格和换行不计，标点计入。</p>
+        <div class="sentence-actions">
+          <span id="sentence-count" aria-live="polite">0 个字符 · 0 个字组</span>
+          <button id="apply-sentence" type="submit" disabled>按字组填入</button>
+        </div>
+      </form>
+      <div id="groups"></div>
+      <button id="remove" disabled>删除选中组</button>
+    </div>
+  </aside>
+</main>
+<footer id="status" role="status">等待导入</footer>
+</body>
+</html>
